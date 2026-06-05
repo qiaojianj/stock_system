@@ -191,6 +191,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useMessage, useDialog } from 'naive-ui'
+import { open } from '@tauri-apps/plugin-dialog'
 import {
     MoonOutline,
     SunnyOutline,

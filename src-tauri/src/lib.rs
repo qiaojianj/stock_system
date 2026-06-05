@@ -3,6 +3,8 @@ mod db;
 mod commands;
 
 
+#[cfg(debug_assertions)]
+use tauri::Manager;
 use commands::{product_commands, inventory_commands, transaction_commands, category_commands, unit_commands, storage_location_commands, window_commands, db_commands, seed_commands, app_settings_commands, user_commands, auth_commands};
 
 #[cfg_attr(mobile, tauri::entry_point)]
@@ -11,12 +13,14 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
-        .setup(|_app| {
+        .setup(|app| {
             #[cfg(debug_assertions)]
             {
                 let window = app.get_webview_window("main").unwrap();
                 window.open_devtools();
             }
+            #[cfg(not(debug_assertions))]
+            let _ = app;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

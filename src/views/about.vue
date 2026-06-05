@@ -80,7 +80,7 @@
                 </div>
             </div>
 
-            <div class="section-card card-support">
+           <!--- <div class="section-card card-support">
                 <div class="section-header">
                     <div class="section-icon-wrap gradient-pink">
                         <n-icon :component="HeartOutline" size="18" color="#fff" />
@@ -108,7 +108,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div>--->
         </div>
 
         <div class="footer-bar">
